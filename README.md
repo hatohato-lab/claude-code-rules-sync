@@ -4,6 +4,10 @@
 
 *A Claude Code hook that notifies every open chat when your rules change — because rules are only loaded once, at session start.*
 
+## しくみ（図解）
+
+![しくみ](docs/しくみ.svg)
+
 ## 解決する問題
 
 Claude Code のルール（`.claude/rules/` 配下）は、**チャット開始時に一度だけ**読み込まれます。

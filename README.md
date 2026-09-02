@@ -50,7 +50,7 @@ Python 3.8+ のみ。`<project>/.claude/hooks/` へのコピーと、`settings.j
 追加・変更されたファイルを読み直してから、本題に答えてください。
 ```
 
-## テスト（機械判定）
+## eval（機械判定14項目）
 
 ```bash
 python eval/oracle.py --selftest
@@ -66,9 +66,19 @@ python eval/oracle.py --selftest
 - 変更検知は ファイル名・更新時刻・サイズ によります。内容が同じでも touch すれば通知されます
 - 対象は `.claude/rules/` 配下の `*.md` です（サブフォルダ含む）
 
-## 姉妹ツール
 
-- [claude-code-hikitsugi](https://github.com/hatohato-lab/claude-code-hikitsugi) … 新しいチャットへの引き継ぎ。こちらは「チャットを作り直すとき」、rules-sync は「作り直さないとき」
+## 関連ツール（Claude Code 運用ファミリー）
+
+同じ思想（機械判定の eval 同梱・フェイルオープン・判断は人間に返す）で作った道具の家族です。
+
+| ツール | 役割 |
+|---|---|
+| [claude-code-hikitsugi](https://github.com/hatohato-lab/claude-code-hikitsugi) | チャット乗り換え時の引き継ぎ（過去→未来） |
+| **claude-code-rules-sync**（本リポジトリ） | ルール変更の全チャット通知（放送） |
+| [claude-code-kokuban](https://github.com/hatohato-lab/claude-code-kokuban) | チャット間の黒板（双方向の連絡） |
+| [claude-code-context-meter](https://github.com/hatohato-lab/claude-code-context-meter) | 各チャットの容量の見える化（乗り換えどきの判断材料） |
+| [claude-code-version-guard](https://github.com/hatohato-lab/claude-code-version-guard) | Claude Code 本体のバージョンの遅れの見張り |
+| [kaizen-map](https://github.com/hatohato-lab/kaizen-map) | システムの地図と改善候補を1枚のHTMLに |
 
 ## License
 
